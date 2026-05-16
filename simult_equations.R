@@ -19,8 +19,8 @@ gen_eq <- function(max_x, max_y, max_nx, max_ny){
   line3 <- paste("x = ", x, ", y = ", y, sep="")
   
   out <- list(
-    eq_text = line1,
-    eq_text = line2,
+    eq1_text = line1,
+    eq2_text = line2,
     sol_text = line3,
     equation1 = c(nx1, ny1, ans1),
     equation2 = c(nx2, ny2, ans2),
@@ -31,7 +31,14 @@ gen_eq <- function(max_x, max_y, max_nx, max_ny){
     
 }
   
-gen_worksheet <- function(){
+gen_worksheet <- function(n=50, worksheet="questions.txt", solutions="answers.txt", max_x=10, max_y=10, max_nx=3, max_ny=3){
+  
+  for(i in 1:n){
+    sim_eq <- gen_eq(max_x, max_y, max_nx, max_ny)
+    
+    cat(paste("Question", i), sim_eq$eq1_text, sim_eq$eq2_text, "", sep="\n", file=worksheet, append=TRUE)
+    cat(paste("Question", i), sim_eq$eq1_text, sim_eq$eq2_text, sim_eq$sol_text, "", sep="\n", file=solutions, append=TRUE)
+  }
   
 }
   
